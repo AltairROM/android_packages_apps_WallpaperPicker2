@@ -19,7 +19,6 @@ import android.content.Context
 import android.server.Flags.enableThemeService
 import com.android.systemui.shared.Flags.extendedWallpaperEffects
 import com.android.systemui.shared.Flags.extendibleThemeManager
-import com.android.systemui.shared.Flags.workspaceItemsLabelHidden
 import com.android.systemui.shared.customization.data.content.CustomizationProviderClient
 import com.android.systemui.shared.customization.data.content.CustomizationProviderClientImpl
 import com.android.systemui.shared.customization.data.content.CustomizationProviderContract as Contract
@@ -180,7 +179,8 @@ abstract class BaseFlags {
 
     open fun isDesktopSpecificWallpaperCollectionsEnabled() = false
 
-    open fun isHideAppLabelEnabled(): Boolean = workspaceItemsLabelHidden()
+    // App label visibility is handled by Launcher3 settings.
+    open fun isHideAppLabelEnabled(): Boolean = false
 
     open fun isProactiveSuggestionsEnabled(): Boolean = proactiveSuggestions()
 
